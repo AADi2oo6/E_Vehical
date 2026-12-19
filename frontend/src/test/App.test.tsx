@@ -66,7 +66,7 @@ describe("VoltRoute AI Routing", () => {
     ["/charging-stations", "Charging Stations"],
     ["/charging-scheduler", "Intelligent Charging Scheduler"],
     ["/simulation", "Digital Twin & What-If Simulator"],
-    ["/analytics", "Analytics"],
+    ["/analytics", "Analytics, Reports & Explainability"],
     ["/settings", "Settings"],
   ])("renders route %s", async (path, heading) => {
     renderWithQuery(path);

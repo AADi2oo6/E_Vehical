@@ -1,16 +1,13 @@
-import {
-  BarChart3,
-} from "lucide-react";
 import { BrowserRouter, Navigate, Route as RouterRoute, Routes } from "react-router-dom";
 import { AppShell } from "@/components/layout/AppShell";
 import { AllocationPage } from "@/pages/AllocationPage";
+import { AnalyticsPage } from "@/pages/AnalyticsPage";
 import { BatteryIntelligencePage } from "@/pages/BatteryIntelligencePage";
 import { ChargingSchedulerPage } from "@/pages/ChargingSchedulerPage";
 import { ChargingStationsPage } from "@/pages/ChargingStationsPage";
 import { DashboardPage } from "@/pages/DashboardPage";
 import { DeliveriesPage } from "@/pages/DeliveriesPage";
 import { FleetPage } from "@/pages/FleetPage";
-import { ModulePlaceholderPage } from "@/pages/ModulePlaceholderPage";
 import { RouteOptimizerPage } from "@/pages/RouteOptimizerPage";
 import { SettingsPage } from "@/pages/SettingsPage";
 import { SimulationPage } from "@/pages/SimulationPage";
@@ -29,24 +26,7 @@ export function AppRoutes() {
         <RouterRoute path="/charging-stations" element={<ChargingStationsPage />} />
         <RouterRoute path="/charging-scheduler" element={<ChargingSchedulerPage />} />
         <RouterRoute path="/simulation" element={<SimulationPage />} />
-        <RouterRoute
-          path="/analytics"
-          element={
-            <ModulePlaceholderPage
-              title="Analytics"
-              description="Analyze fleet utilization, energy cost per kilometer, and on-time delivery KPIs."
-              badge="Deferred Module"
-              icon={BarChart3}
-              emptyTitle="No analytics snapshots yet"
-              emptyDescription="Connect live telemetry and completed optimization runs to render fleet performance charts."
-              readinessItems={[
-                "Enterprise dark navy card and table primitives",
-                "Reusable loading and empty state components",
-                "Health monitoring via /api/v1/health",
-              ]}
-            />
-          }
-        />
+        <RouterRoute path="/analytics" element={<AnalyticsPage />} />
         <RouterRoute path="/settings" element={<SettingsPage />} />
         <RouterRoute path="*" element={<Navigate to="/dashboard" replace />} />
       </RouterRoute>
