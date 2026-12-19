@@ -33,6 +33,9 @@ class Settings(BaseSettings):
     osrm_timeout_seconds: float = 10.0
     osrm_cache_ttl_seconds: int = 300
 
+    # Security / Rate limiting
+    rate_limit_per_minute: int = 120
+
     @field_validator("cors_origins")
     @classmethod
     def _strip_cors(cls, value: str) -> str:

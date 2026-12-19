@@ -10,6 +10,14 @@ export const httpClient = axios.create({
   },
 });
 
+httpClient.interceptors.request.use((config) => {
+  const token = window.localStorage.getItem("voltroute_token");
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
 httpClient.interceptors.response.use(
   (response) => response,
   (error: AxiosError<ApiErrorResponse>) => {

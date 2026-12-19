@@ -8,6 +8,7 @@ import { ChargingStationsPage } from "@/pages/ChargingStationsPage";
 import { DashboardPage } from "@/pages/DashboardPage";
 import { DeliveriesPage } from "@/pages/DeliveriesPage";
 import { FleetPage } from "@/pages/FleetPage";
+import { LoginPage } from "@/pages/LoginPage";
 import { RouteOptimizerPage } from "@/pages/RouteOptimizerPage";
 import { SettingsPage } from "@/pages/SettingsPage";
 import { SimulationPage } from "@/pages/SimulationPage";
@@ -15,6 +16,7 @@ import { SimulationPage } from "@/pages/SimulationPage";
 export function AppRoutes() {
   return (
     <Routes>
+      <RouterRoute path="/login" element={<LoginPage />} />
       <RouterRoute element={<AppShell />}>
         <RouterRoute path="/" element={<Navigate to="/dashboard" replace />} />
         <RouterRoute path="/dashboard" element={<DashboardPage />} />
