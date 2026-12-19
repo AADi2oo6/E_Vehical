@@ -37,6 +37,9 @@ pnpm-debug.log*
 postgres_data/
 redis_data/
 
+# Trained ML artifacts
+backend/artifacts/*.joblib
+
 # IDE / OS
 .vscode/
 .idea/

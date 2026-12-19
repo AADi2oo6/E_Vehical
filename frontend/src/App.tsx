@@ -1,6 +1,5 @@
 import {
   BarChart3,
-  BatteryCharging,
   CalendarClock,
   FlaskConical,
   MapPin,
@@ -8,6 +7,7 @@ import {
 import { BrowserRouter, Navigate, Route as RouterRoute, Routes } from "react-router-dom";
 import { AppShell } from "@/components/layout/AppShell";
 import { AllocationPage } from "@/pages/AllocationPage";
+import { BatteryIntelligencePage } from "@/pages/BatteryIntelligencePage";
 import { DashboardPage } from "@/pages/DashboardPage";
 import { DeliveriesPage } from "@/pages/DeliveriesPage";
 import { FleetPage } from "@/pages/FleetPage";
@@ -25,24 +25,7 @@ export function AppRoutes() {
         <RouterRoute path="/deliveries" element={<DeliveriesPage />} />
         <RouterRoute path="/allocation" element={<AllocationPage />} />
         <RouterRoute path="/route-optimizer" element={<RouteOptimizerPage />} />
-        <RouterRoute
-          path="/battery-intelligence"
-          element={
-            <ModulePlaceholderPage
-              title="Battery Intelligence"
-              description="Track pack chemistry, state of health, degradation curves, and energy efficiency."
-              badge="Schema Ready"
-              icon={BatteryCharging}
-              emptyTitle="No battery telemetry ingested"
-              emptyDescription="The battery_specs table stores chemistry, usable capacity, charge rates, efficiency, and cycle life ratings."
-              readinessItems={[
-                "battery_specs table and Alembic migration",
-                "Foreign key relationship from vehicles",
-                "Pydantic v2 validation schemas",
-              ]}
-            />
-          }
-        />
+        <RouterRoute path="/battery-intelligence" element={<BatteryIntelligencePage />} />
         <RouterRoute
           path="/charging-stations"
           element={

@@ -1,4 +1,5 @@
 from app.models.battery_spec import BatterySpec
+from app.models.battery_telemetry import BatteryTelemetry
 from app.models.charging_station import ChargingStation
 from app.models.delivery import Delivery
 from app.models.optimization_run import OptimizationRun
@@ -7,6 +8,7 @@ from app.models.vehicle import Vehicle
 
 __all__ = [
     "BatterySpec",
+    "BatteryTelemetry",
     "ChargingStation",
     "Delivery",
     "OptimizationRun",
