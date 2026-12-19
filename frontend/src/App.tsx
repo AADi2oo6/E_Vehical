@@ -4,7 +4,6 @@ import {
   CalendarClock,
   FlaskConical,
   MapPin,
-  Route,
 } from "lucide-react";
 import { BrowserRouter, Navigate, Route as RouterRoute, Routes } from "react-router-dom";
 import { AppShell } from "@/components/layout/AppShell";
@@ -13,6 +12,7 @@ import { DashboardPage } from "@/pages/DashboardPage";
 import { DeliveriesPage } from "@/pages/DeliveriesPage";
 import { FleetPage } from "@/pages/FleetPage";
 import { ModulePlaceholderPage } from "@/pages/ModulePlaceholderPage";
+import { RouteOptimizerPage } from "@/pages/RouteOptimizerPage";
 import { SettingsPage } from "@/pages/SettingsPage";
 
 export function AppRoutes() {
@@ -24,24 +24,7 @@ export function AppRoutes() {
         <RouterRoute path="/fleet" element={<FleetPage />} />
         <RouterRoute path="/deliveries" element={<DeliveriesPage />} />
         <RouterRoute path="/allocation" element={<AllocationPage />} />
-        <RouterRoute
-          path="/route-optimizer"
-          element={
-            <ModulePlaceholderPage
-              title="Route Optimizer"
-              description="Plan energy-aware multi-stop EV routes with charging detours."
-              badge="Deferred Engine"
-              icon={Route}
-              emptyTitle="Routing engine not yet enabled"
-              emptyDescription="PostGIS POINT(4326) geometry columns are provisioned on vehicles, deliveries, and charging stations."
-              readinessItems={[
-                "PostGIS spatial support enabled in Alembic",
-                "Pickup and dropoff PointGeometry columns",
-                "Structured error responses for API v1",
-              ]}
-            />
-          }
-        />
+        <RouterRoute path="/route-optimizer" element={<RouteOptimizerPage />} />
         <RouterRoute
           path="/battery-intelligence"
           element={

@@ -28,6 +28,11 @@ class Settings(BaseSettings):
 
     cors_origins: str = "http://localhost:5173"
 
+    # Routing (OSRM)
+    osrm_base_url: str = "https://router.project-osrm.org"
+    osrm_timeout_seconds: float = 10.0
+    osrm_cache_ttl_seconds: int = 300
+
     @field_validator("cors_origins")
     @classmethod
     def _strip_cors(cls, value: str) -> str:
