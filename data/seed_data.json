@@ -1,0 +1,130 @@
+{
+  "battery_specs": [
+    {
+      "name": "LFP-75 Urban Van",
+      "chemistry": "LFP",
+      "capacity_kwh": 75.0,
+      "usable_capacity_kwh": 70.5,
+      "max_dc_charge_kw": 100.0,
+      "max_ac_charge_kw": 11.0,
+      "nominal_voltage_v": 400.0,
+      "efficiency_kwh_per_km": 0.28,
+      "cycle_life_rating": 3500
+    },
+    {
+      "name": "NMC-110 Regional Cargo",
+      "chemistry": "NMC",
+      "capacity_kwh": 110.0,
+      "usable_capacity_kwh": 102.0,
+      "max_dc_charge_kw": 150.0,
+      "max_ac_charge_kw": 22.0,
+      "nominal_voltage_v": 800.0,
+      "efficiency_kwh_per_km": 0.34,
+      "cycle_life_rating": 2000
+    }
+  ],
+  "vehicles": [
+    {
+      "fleet_code": "EV-101",
+      "vin": "VRTEST00000000101",
+      "make": "Rivian",
+      "model": "EDV-500",
+      "model_year": 2025,
+      "payload_capacity_kg": 1200.0,
+      "cargo_volume_m3": 14.0,
+      "current_soc_pct": 86.0,
+      "soh_pct": 98.5,
+      "odometer_km": 12450.0,
+      "status": "available",
+      "depot_name": "North Hub Depot",
+      "battery_spec_name": "LFP-75 Urban Van",
+      "longitude": 77.5946,
+      "latitude": 12.9716
+    },
+    {
+      "fleet_code": "EV-102",
+      "vin": "VRTEST00000000102",
+      "make": "Ford",
+      "model": "E-Transit 350",
+      "model_year": 2025,
+      "payload_capacity_kg": 1650.0,
+      "cargo_volume_m3": 13.8,
+      "current_soc_pct": 64.0,
+      "soh_pct": 97.2,
+      "odometer_km": 21800.0,
+      "status": "charging",
+      "depot_name": "South Logistics Yard",
+      "battery_spec_name": "NMC-110 Regional Cargo",
+      "longitude": 77.6412,
+      "latitude": 12.9279
+    }
+  ],
+  "charging_stations": [
+    {
+      "station_code": "CHG-DEPOT-N1",
+      "name": "North Hub Fast Depot",
+      "operator": "VoltRoute Internal",
+      "address": "14 Industrial Ring Road, Bengaluru",
+      "connector_types": "CCS2",
+      "total_ports": 8,
+      "available_ports": 5,
+      "max_power_kw": 150.0,
+      "cost_per_kwh": 0.14,
+      "is_depot_private": true,
+      "status": "operational",
+      "longitude": 77.5946,
+      "latitude": 12.9716
+    },
+    {
+      "station_code": "CHG-PUB-S1",
+      "name": "Electronic City Corridor Charger",
+      "operator": "GridCharge Network",
+      "address": "Phase 1 Expressway Plaza, Bengaluru",
+      "connector_types": "CCS2, Type 2",
+      "total_ports": 6,
+      "available_ports": 4,
+      "max_power_kw": 120.0,
+      "cost_per_kwh": 0.24,
+      "is_depot_private": false,
+      "status": "operational",
+      "longitude": 77.6602,
+      "latitude": 12.8452
+    }
+  ],
+  "deliveries": [
+    {
+      "reference_code": "DEL-2026-0001",
+      "customer_name": "AeroMed Supplies",
+      "pickup_address": "North Hub Depot",
+      "dropoff_address": "Indiranagar Medical Center",
+      "pickup_longitude": 77.5946,
+      "pickup_latitude": 12.9716,
+      "dropoff_longitude": 77.6408,
+      "dropoff_latitude": 12.9784,
+      "weight_kg": 240.0,
+      "volume_m3": 2.4,
+      "window_start": "2026-12-20T09:00:00+00:00",
+      "window_end": "2026-12-20T12:00:00+00:00",
+      "priority": "high",
+      "status": "pending",
+      "notes": "Temperature-sensitive parcel"
+    },
+    {
+      "reference_code": "DEL-2026-0002",
+      "customer_name": "GreenMart Retail",
+      "pickup_address": "South Logistics Yard",
+      "dropoff_address": "Koramangala Store #4",
+      "pickup_longitude": 77.6412,
+      "pickup_latitude": 12.9279,
+      "dropoff_longitude": 77.6245,
+      "dropoff_latitude": 12.9352,
+      "weight_kg": 480.0,
+      "volume_m3": 4.2,
+      "window_start": "2026-12-20T10:30:00+00:00",
+      "window_end": "2026-12-20T15:00:00+00:00",
+      "priority": "normal",
+      "status": "pending",
+      "notes": "Standard dock delivery"
+    }
+  ]
+}
