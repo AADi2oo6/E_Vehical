@@ -43,6 +43,7 @@ class Delivery(TimestampMixin, Base):
     dropoff_location: Mapped[str | None] = mapped_column(PointGeometry, nullable=True)
     weight_kg: Mapped[float] = mapped_column(Float, nullable=False)
     volume_m3: Mapped[float] = mapped_column(Float, nullable=False)
+    service_time_minutes: Mapped[int] = mapped_column(default=15, nullable=False)
     window_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     window_end: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     priority: Mapped[DeliveryPriority] = mapped_column(

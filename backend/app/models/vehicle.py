@@ -27,10 +27,14 @@ class Vehicle(TimestampMixin, Base):
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
     fleet_code: Mapped[str] = mapped_column(String(40), unique=True, nullable=False, index=True)
+    registration: Mapped[str | None] = mapped_column(
+        String(40), unique=True, nullable=True, index=True
+    )
     vin: Mapped[str] = mapped_column(String(32), unique=True, nullable=False)
     make: Mapped[str] = mapped_column(String(80), nullable=False)
     model: Mapped[str] = mapped_column(String(80), nullable=False)
     model_year: Mapped[int] = mapped_column(nullable=False)
+    connector_type: Mapped[str] = mapped_column(String(40), default="CCS2", nullable=False)
     payload_capacity_kg: Mapped[float] = mapped_column(Float, nullable=False)
     cargo_volume_m3: Mapped[float] = mapped_column(Float, nullable=False)
     current_soc_pct: Mapped[float] = mapped_column(Float, default=100.0, nullable=False)

@@ -1,0 +1,5 @@
+registration,make,model,model_year,battery_capacity_kwh,soc_pct,soh_pct,payload_capacity_kg,consumption_kwh_per_km,connector_type,depot_name,status,latitude,longitude
+KA-01-EV-2001,Rivian,EDV-500,2025,75.0,85.0,98.5,1200,0.28,CCS2,North Hub Depot,available,12.9716,77.5946
+KA-01-EV-2002,Ford,E-Transit 350,2025,110.0,62.0,97.2,1650,0.34,CCS2,South Logistics Yard,charging,12.9279,77.6412
+KA-01-EV-2003,Mercedes-Benz,eSprinter,2024,81.0,44.0,96.0,1190,0.31,Type 2,North Hub Depot,available,12.9780,77.6010
+KA-01-EV-2004,Volvo,FL Electric,2025,198.0,91.0,99.1,3500,0.72,CCS2,West Depot,en_route,12.9600,77.5500

@@ -1,0 +1,4 @@
+reference_code,customer_name,pickup_address,dropoff_address,pickup_latitude,pickup_longitude,dropoff_latitude,dropoff_longitude,package_weight_kg,volume_m3,service_time_minutes,earliest_delivery,latest_delivery,priority,status,notes
+DEL-CSV-1001,AeroMed Supplies,North Hub Depot,Central Medical Hub,12.9716,77.5946,12.9784,77.6408,240,2.4,20,2026-12-21T08:00:00Z,2026-12-21T11:00:00Z,high,pending,Cold chain parcel
+DEL-CSV-1002,GreenMart Retail,South Logistics Yard,Koramangala Store #4,12.9279,77.6412,12.9352,77.6245,480,4.2,15,2026-12-21T09:30:00Z,2026-12-21T13:30:00Z,normal,pending,Standard pallet
+DEL-CSV-1003,SolarTech Parts,North Hub Depot,Whitefield Tech Park,12.9716,77.5946,12.9698,77.7499,620,5.1,30,2026-12-21T10:00:00Z,2026-12-21T15:00:00Z,critical,pending,Dock B check-in
