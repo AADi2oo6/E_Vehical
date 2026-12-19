@@ -3,6 +3,7 @@ from fastapi import APIRouter
 from app.api.v1.endpoints import (
     allocation,
     battery,
+    charging,
     dashboard,
     deliveries,
     health,
@@ -18,3 +19,5 @@ api_router.include_router(deliveries.router)
 api_router.include_router(allocation.router)
 api_router.include_router(routing.router)
 api_router.include_router(battery.router)
+api_router.include_router(charging.stations_router)
+api_router.include_router(charging.charging_router)

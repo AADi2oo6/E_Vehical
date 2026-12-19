@@ -64,7 +64,7 @@ describe("VoltRoute AI Routing", () => {
     ["/route-optimizer", "Energy-Aware Route Optimizer"],
     ["/battery-intelligence", "Battery Intelligence"],
     ["/charging-stations", "Charging Stations"],
-    ["/charging-scheduler", "Charging Scheduler"],
+    ["/charging-scheduler", "Intelligent Charging Scheduler"],
     ["/simulation", "Scenario Simulation"],
     ["/analytics", "Analytics"],
     ["/settings", "Settings"],

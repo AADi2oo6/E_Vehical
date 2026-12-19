@@ -1,13 +1,13 @@
 import {
   BarChart3,
-  CalendarClock,
   FlaskConical,
-  MapPin,
 } from "lucide-react";
 import { BrowserRouter, Navigate, Route as RouterRoute, Routes } from "react-router-dom";
 import { AppShell } from "@/components/layout/AppShell";
 import { AllocationPage } from "@/pages/AllocationPage";
 import { BatteryIntelligencePage } from "@/pages/BatteryIntelligencePage";
+import { ChargingSchedulerPage } from "@/pages/ChargingSchedulerPage";
+import { ChargingStationsPage } from "@/pages/ChargingStationsPage";
 import { DashboardPage } from "@/pages/DashboardPage";
 import { DeliveriesPage } from "@/pages/DeliveriesPage";
 import { FleetPage } from "@/pages/FleetPage";
@@ -26,42 +26,8 @@ export function AppRoutes() {
         <RouterRoute path="/allocation" element={<AllocationPage />} />
         <RouterRoute path="/route-optimizer" element={<RouteOptimizerPage />} />
         <RouterRoute path="/battery-intelligence" element={<BatteryIntelligencePage />} />
-        <RouterRoute
-          path="/charging-stations"
-          element={
-            <ModulePlaceholderPage
-              title="Charging Stations"
-              description="Manage depot and public charging stations, connector availability, and pricing."
-              badge="Schema Ready"
-              icon={MapPin}
-              emptyTitle="No charging stations loaded"
-              emptyDescription="Run the standalone seed script against PostGIS to populate initial depot and corridor stations."
-              readinessItems={[
-                "charging_stations table with PointGeometry",
-                "Status and max_power_kw composite index",
-                "Separate sample data in data/seed_data.json",
-              ]}
-            />
-          }
-        />
-        <RouterRoute
-          path="/charging-scheduler"
-          element={
-            <ModulePlaceholderPage
-              title="Charging Scheduler"
-              description="Coordinate overnight depot charging and peak-tariff avoidance schedules."
-              badge="Deferred Engine"
-              icon={CalendarClock}
-              emptyTitle="Charging scheduler not yet enabled"
-              emptyDescription="Redis and PostGIS infrastructure are configured via Docker Compose for upcoming scheduling workers."
-              readinessItems={[
-                "Redis 7 service in docker-compose.yml",
-                "OptimizationType.CHARGING_SCHEDULE enum",
-                "Responsive enterprise dark navy UI shell",
-              ]}
-            />
-          }
-        />
+        <RouterRoute path="/charging-stations" element={<ChargingStationsPage />} />
+        <RouterRoute path="/charging-scheduler" element={<ChargingSchedulerPage />} />
         <RouterRoute
           path="/simulation"
           element={

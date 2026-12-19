@@ -31,7 +31,11 @@ class ChargingStation(TimestampMixin, Base):
     total_ports: Mapped[int] = mapped_column(Integer, nullable=False)
     available_ports: Mapped[int] = mapped_column(Integer, nullable=False)
     max_power_kw: Mapped[float] = mapped_column(Float, nullable=False)
+    station_power_capacity_kw: Mapped[float] = mapped_column(Float, default=300.0, nullable=False)
     cost_per_kwh: Mapped[float] = mapped_column(Float, nullable=False)
+    peak_tariff_per_kwh: Mapped[float | None] = mapped_column(Float, nullable=True)
+    opening_hour_utc: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    closing_hour_utc: Mapped[int] = mapped_column(Integer, default=24, nullable=False)
     is_depot_private: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     status: Mapped[StationStatus] = mapped_column(
         Enum(StationStatus, name="station_status", native_enum=False),
