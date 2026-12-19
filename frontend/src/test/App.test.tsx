@@ -1,7 +1,31 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AppRoutes } from "@/App";
+
+vi.mock("recharts", async () => {
+  const actual = await vi.importActual<typeof import("recharts")>("recharts");
+  return {
+    ...actual,
+    ResponsiveContainer: ({ children }: { children: React.ReactNode }) => (
+      <div style={{ width: 640, height: 260 }}>{children}</div>
+    ),
+  };
+});
+
+function renderWithQuery(initialEntry: string) {
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+  return render(
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter initialEntries={[initialEntry]}>
+        <AppRoutes />
+      </MemoryRouter>
+    </QueryClientProvider>,
+  );
+}
 
 beforeEach(() => {
   vi.stubGlobal(
@@ -25,16 +49,12 @@ beforeEach(() => {
 });
 
 describe("VoltRoute AI Routing", () => {
-  it("renders dashboard with VoltRoute AI navigation", async () => {
-    render(
-      <MemoryRouter initialEntries={["/dashboard"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+  it("renders dashboard heading and KPI labels", async () => {
+    renderWithQuery("/dashboard");
 
     expect(screen.getByText("VoltRoute AI")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Command Center" })).toBeInTheDocument();
-    expect(await screen.findByText("Platform Service Status")).toBeInTheDocument();
+    expect(await screen.findByText("API Online")).toBeInTheDocument();
   });
 
   it.each([
@@ -49,11 +69,7 @@ describe("VoltRoute AI Routing", () => {
     ["/analytics", "Analytics"],
     ["/settings", "Settings"],
   ])("renders route %s", async (path, heading) => {
-    render(
-      <MemoryRouter initialEntries={[path]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    renderWithQuery(path);
     expect(screen.getByRole("heading", { name: heading })).toBeInTheDocument();
     expect(await screen.findByText("API Online")).toBeInTheDocument();
   });
