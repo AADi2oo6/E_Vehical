@@ -1,6 +1,5 @@
 import {
   BarChart3,
-  FlaskConical,
 } from "lucide-react";
 import { BrowserRouter, Navigate, Route as RouterRoute, Routes } from "react-router-dom";
 import { AppShell } from "@/components/layout/AppShell";
@@ -14,6 +13,7 @@ import { FleetPage } from "@/pages/FleetPage";
 import { ModulePlaceholderPage } from "@/pages/ModulePlaceholderPage";
 import { RouteOptimizerPage } from "@/pages/RouteOptimizerPage";
 import { SettingsPage } from "@/pages/SettingsPage";
+import { SimulationPage } from "@/pages/SimulationPage";
 
 export function AppRoutes() {
   return (
@@ -28,24 +28,7 @@ export function AppRoutes() {
         <RouterRoute path="/battery-intelligence" element={<BatteryIntelligencePage />} />
         <RouterRoute path="/charging-stations" element={<ChargingStationsPage />} />
         <RouterRoute path="/charging-scheduler" element={<ChargingSchedulerPage />} />
-        <RouterRoute
-          path="/simulation"
-          element={
-            <ModulePlaceholderPage
-              title="Scenario Simulation"
-              description="Run what-if experiments for fleet expansion, demand surges, and charger outages."
-              badge="Deferred Engine"
-              icon={FlaskConical}
-              emptyTitle="Simulation runner not yet enabled"
-              emptyDescription="Scenario execution will build on top of the optimization_runs audit schema in later sections."
-              readinessItems={[
-                "Typed domain schemas and API client",
-                "Audit timestamps on all database models",
-                "Modular frontend/backend monorepo",
-              ]}
-            />
-          }
-        />
+        <RouterRoute path="/simulation" element={<SimulationPage />} />
         <RouterRoute
           path="/analytics"
           element={

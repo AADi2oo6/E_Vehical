@@ -8,6 +8,7 @@ from app.api.v1.endpoints import (
     deliveries,
     health,
     routing,
+    simulation,
     vehicles,
 )
 
@@ -21,3 +22,4 @@ api_router.include_router(routing.router)
 api_router.include_router(battery.router)
 api_router.include_router(charging.stations_router)
 api_router.include_router(charging.charging_router)
+api_router.include_router(simulation.router)
