@@ -60,7 +60,7 @@ describe("VoltRoute AI Routing", () => {
   it.each([
     ["/fleet", "Fleet Management"],
     ["/deliveries", "Deliveries"],
-    ["/allocation", "Vehicle Allocation"],
+    ["/allocation", "Smart Vehicle Allocation"],
     ["/route-optimizer", "Route Optimizer"],
     ["/battery-intelligence", "Battery Intelligence"],
     ["/charging-stations", "Charging Stations"],

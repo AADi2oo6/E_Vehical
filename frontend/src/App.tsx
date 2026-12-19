@@ -5,10 +5,10 @@ import {
   FlaskConical,
   MapPin,
   Route,
-  Workflow,
 } from "lucide-react";
 import { BrowserRouter, Navigate, Route as RouterRoute, Routes } from "react-router-dom";
 import { AppShell } from "@/components/layout/AppShell";
+import { AllocationPage } from "@/pages/AllocationPage";
 import { DashboardPage } from "@/pages/DashboardPage";
 import { DeliveriesPage } from "@/pages/DeliveriesPage";
 import { FleetPage } from "@/pages/FleetPage";
@@ -23,24 +23,7 @@ export function AppRoutes() {
         <RouterRoute path="/dashboard" element={<DashboardPage />} />
         <RouterRoute path="/fleet" element={<FleetPage />} />
         <RouterRoute path="/deliveries" element={<DeliveriesPage />} />
-        <RouterRoute
-          path="/allocation"
-          element={
-            <ModulePlaceholderPage
-              title="Vehicle Allocation"
-              description="Assign EVs to pending deliveries using battery, payload, and time-window constraints."
-              badge="Deferred Engine"
-              icon={Workflow}
-              emptyTitle="Allocation engine not yet enabled"
-              emptyDescription="The optimization_runs table and API v1 scaffolding are ready for the allocation solver in a later section."
-              readinessItems={[
-                "Typed OptimizationRun SQLAlchemy model",
-                "JSON input_parameters & result_summary columns",
-                "Route and navigation shell configured",
-              ]}
-            />
-          }
-        />
+        <RouterRoute path="/allocation" element={<AllocationPage />} />
         <RouterRoute
           path="/route-optimizer"
           element={
